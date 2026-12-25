@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="16629532-9ca6-4dd6-bdbb-feda923bd0bd" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ.Tests/ReactiveLINQ.Tests.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ.Tests/SelectTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ.Tests/SkipTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ.Tests/WhereTests.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ.sln" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/AllExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/AnyExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/BooleanSourceExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/CommonExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/ComposeExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/CountExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/DistinctExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/GroupByExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/GroupEvent.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/IViewableGrouping.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/IViewableLookup.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/LookupEvent.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/ReactiveLINQ.csproj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/ReactiveLINQ.csproj.DotSettings" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/SelectExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/SelectManyExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/SkipExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/EmptySource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/NotSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/ReverseListSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectListSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectManyListPropertySource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectManyListSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectManyPropertyListSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectManyPropertySetSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectManySetPropertySource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectManySetSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectManySource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectSetSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SelectSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SkipListSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/SkipSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/TakeListSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/TakeSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/WhereListPropertySource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/WhereListSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/WhereSetPropertySource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/WhereSetSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/Sources/WhereSource.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/TakeExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/ViewableGrouping.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/ViewableGroupingExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/ViewableLookup.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/ViewableLookupExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReactiveLINQ/WhereExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/global.json" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="6" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/ReactiveLINQ.Tests/WhereTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/global.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/1b81cb3be224213a6a73519b6e340a628d9a1fb8629c351a186a26f6376669/List.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/44ec26aa8659d324fac4534edd95c7d9efd08c249e150773cf13476b213dd/ViewableList.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/98c8cf86b3c66fea5215c0ca30ee7ee4d99ad3c1fc610716b70b52f7b679beb/ViewableSet.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9ac735c8bf506310e174899ebcf5214cbcf499661b4c3ea2d42864fafaf68/ViewableProperty.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9f36f47319b32af838b2a5d575986ff83918e428931b1ed44ad662b6bc8a/HashSet.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/bfff78ecaa39c818519fc918bb2d4bbdca6ad93d7170f5cf325f67ccd0b97d43/BooleanAsserts.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e399fc861c188bd19ebde14346e2f5f2c1a54c1c0d6fbd5cbe05227afe6d/CollectionExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="3KtiajxKQUoyzolMoqbBurHz90e" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;d3e972e6-0cff-4753-8f76-045971a23af3.executor&quot;: &quot;Debug&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.C#&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="16629532-9ca6-4dd6-bdbb-feda923bd0bd" name="Changes" comment="" />
+      <created>1792383331010</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792383331010</updated>
+      <workItem from="1792383332826" duration="18868000" />
+      <workItem from="1792413438110" duration="1910000" />
+      <workItem from="1792424234389" duration="3467000" />
+      <workItem from="1792468213592" duration="4863000" />
+      <workItem from="1792474173824" duration="10774000" />
+      <workItem from="1792494630055" duration="21133000" />
+      <workItem from="1792557919746" duration="2353000" />
+      <workItem from="1792561532146" duration="3373000" />
+      <workItem from="1792570171076" duration="1843000" />
+      <workItem from="1792573087063" duration="79000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="VcsManagerConfiguration">
+    <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
