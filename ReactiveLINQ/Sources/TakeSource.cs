@@ -13,7 +13,7 @@ internal sealed class TakeSource<T>(ISource<T> source, int count) : ISource<T> {
     var current = 0L;
 
     source.Advise(lifetime, x => {
-      if (current++ > count)
+      if (++current > count)
         return;
 
       try {

@@ -64,10 +64,12 @@ internal sealed class ViewableLookup<TKey, TValue> : IViewableLookup<TKey, TValu
 
   internal void Add(IViewableGrouping<TKey, TValue> grouping) {
     _storage.Add(grouping.Key, grouping);
+    _change.Fire(GroupingEvent<TKey, TValue>.Add(grouping));
   }
 
   internal void Remove(IViewableGrouping<TKey, TValue> grouping) {
     _storage.Remove(grouping.Key);
+    _change.Fire(GroupingEvent<TKey, TValue>.Remove(grouping));
   }
 
   private struct Enumerator : IEnumerator<IGrouping<TKey, TValue>> {
