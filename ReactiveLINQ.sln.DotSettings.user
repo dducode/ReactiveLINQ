@@ -55,5 +55,14 @@
     &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.Sources.DistinctSourceTests.UniqueNumsTest&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.Sources.JoinSourceTests.JoinTwoListsTest&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.Sources.JoinSourceTests.ChangeSourceListsTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.ZipSourceTests&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.JoinSourceTests.ProducesEveryMatchingPairUsingTheSuppliedComparer&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.JoinSourceTests.ChangingAnOuterKeyReplacesOnlyItsMatches&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.JoinSourceTests&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.AnyTests.AnyNumIsPositive&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.AnyTests.AnyNameIsCorrect&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.CrossTests.CombineNumsAndLiterals&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.SkipTests.SkipFirstTwoElements&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.SkipTests.TakeFirstTwoElements&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
