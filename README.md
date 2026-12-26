@@ -18,7 +18,7 @@ The query describes which rows belong on the dashboard. The same operators that 
 
 ## The `IViewableSource<T>` contract
 
-Every viewable query exposes one operation through [`IViewableSource<T>`](ReactiveLINQ/IViewableSource.cs).
+Every viewable query exposes one operation through [`IViewableSource<T>`](https://github.com/dducode/ReactiveLINQ/blob/master/ReactiveLINQ/IViewableSource.cs).
 
 ```csharp
 public interface IViewableSource<out T> {

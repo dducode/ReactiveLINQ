@@ -14,8 +14,8 @@ internal sealed class ZipSource<T1, T2, T3>(IViewableSource<T1> first, IViewable
 
     first.View(lifetime, (lx, x) => {
       lx.ThrowIfNotAlive();
-      while (secondQueue.TryDequeue(out (Lifetime ly, T2 y) result)) {
-        (Lifetime ly, T2 y) = result;
+      while (secondQueue.Count > 0) {
+        (Lifetime ly, T2 y) = secondQueue.Dequeue();
         if (ly.IsNotAlive)
           continue;
 
@@ -36,8 +36,8 @@ internal sealed class ZipSource<T1, T2, T3>(IViewableSource<T1> first, IViewable
 
     second.View(lifetime, (ly, y) => {
       ly.ThrowIfNotAlive();
-      while (firstQueue.TryDequeue(out (Lifetime lx, T1 x) result)) {
-        (Lifetime lx, T1 x) = result;
+      while (firstQueue.Count > 0) {
+        (Lifetime lx, T1 x) = firstQueue.Dequeue();
         if (lx.IsNotAlive)
           continue;
 

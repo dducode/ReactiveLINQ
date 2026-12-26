@@ -47,7 +47,7 @@ internal sealed class ViewableGroup<TKey, TValue> : IViewableGrouping<TKey, TVal
       switch (groupEvent.Kind) {
         case AddRemove.Add:
           LifetimeDefinition def = Lifetime.Define(lifetime);
-          if (!lifetimes.TryAdd(groupEvent.Value, def)) {
+          if (lifetimes.ContainsKey(groupEvent.Value)) {
             switch (lifetimes[groupEvent.Value]) {
               case LifetimeDefinition other:
                 var queue = new Queue<LifetimeDefinition>();
@@ -61,6 +61,9 @@ internal sealed class ViewableGroup<TKey, TValue> : IViewableGrouping<TKey, TVal
               default:
                 throw new InvalidOperationException();
             }
+          }
+          else {
+            lifetimes.Add(groupEvent.Value, def);
           }
 
           handler(def.Lifetime, groupEvent.Value);

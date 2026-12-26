@@ -153,7 +153,7 @@ public static class CommonExtensions {
           break;
         case AddUpdateRemove.Remove:
           if (listEvent.Index == list.Count)
-            dest.Value = list.Count > 0 ? list[^1] : default;
+            dest.Value = list.Count > 0 ? list[list.Count - 1] : default;
           break;
         default:
           throw new ArgumentOutOfRangeException();

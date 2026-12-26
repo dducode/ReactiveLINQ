@@ -27,7 +27,7 @@ internal sealed class ViewableLookup<TKey, TValue> : IViewableLookup<TKey, TValu
   }
 
   public void Advise(Lifetime lifetime, Action<GroupingEvent<TKey, TValue>> handler) {
-    foreach ((_, IViewableGrouping<TKey, TValue> value) in _storage) {
+    foreach (IViewableGrouping<TKey, TValue> value in _storage.Values) {
       try {
         handler(GroupingEvent<TKey, TValue>.Add(value));
       }

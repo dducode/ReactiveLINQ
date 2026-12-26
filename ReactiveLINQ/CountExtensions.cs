@@ -380,7 +380,7 @@ public static class CountExtensions {
 
       sortedList.Sort();
       if (sortedList.Count > 0)
-        dest.Value = sortedList[^1];
+        dest.Value = sortedList[sortedList.Count - 1];
       else
         dest.Value = null;
     });

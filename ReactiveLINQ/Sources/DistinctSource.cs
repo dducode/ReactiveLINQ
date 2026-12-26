@@ -17,10 +17,13 @@ internal sealed class DistinctSource<T>(IViewableSource<T> source, IEqualityComp
 
       LifetimeDefinition? def = null;
 
-      if (sources.TryAdd(x, 1))
+      if (!sources.ContainsKey(x)) {
+        sources.Add(x, 1);
         lifetimes.Add(x, def = Lifetime.Define(lifetime));
-      else
+      }
+      else {
         sources[x]++;
+      }
 
       if (def is not null) {
         try {
