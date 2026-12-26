@@ -7,9 +7,12 @@
         <Nullable>enable</Nullable>
         <RootNamespace>Linq.Reactive</RootNamespace>
         <PackageId>ReactiveLINQ</PackageId>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <Copyright>Copyright (c) 2026 Denis Dmitriev</Copyright>
         <Description>LINQ queries over reactive collections and properties with per-element lifetimes powered by JetBrains.Lifetimes.</Description>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/dducode/ReactiveLINQ</RepositoryUrl>
+        <PackageReleaseNotes>$(RepositoryUrl)/blob/master/CHANGELOG.md</PackageReleaseNotes>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <NoWarn>$(NoWarn);1591</NoWarn>
     </PropertyGroup>
@@ -17,6 +20,8 @@
     <ItemGroup>
         <PackageReference Include="JetBrains.Lifetimes" Version="2026.3.2"/>
         <None Include="../README.md" Pack="true" PackagePath="/"/>
+        <None Include="../CHANGELOG.md" Pack="true" PackagePath="/"/>
+        <None Include="../LICENSE" Pack="true" PackagePath="/"/>
     </ItemGroup>
 
 </Project>

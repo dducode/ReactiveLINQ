@@ -125,3 +125,7 @@ Console.WriteLine(string.Join(", ", rows)); // Backlog / Write tests, Inbox / Fi
 ```
 
 When `Where` removes Inbox from the visible boards, its lifetime ends. That also ends the subscription to its cards and removes its rows. Showing Inbox again starts a fresh observation of its current cards, so both rows appear at the end of the list.
+
+---
+
+[Changelog](https://github.com/dducode/ReactiveLINQ/blob/master/CHANGELOG.md) · [MIT License](https://github.com/dducode/ReactiveLINQ/blob/master/LICENSE)
