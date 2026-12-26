@@ -4,7 +4,6 @@ using JetBrains.Lifetimes;
 
 namespace Linq.Reactive;
 
-/// <summary>Provides observable membership and equality tests.</summary>
 public static class ContainsExtensions {
 
   /// <summary>Tracks whether the source contains the specified value.</summary>

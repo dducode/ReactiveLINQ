@@ -64,5 +64,12 @@
     &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.CrossTests.CombineNumsAndLiterals&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.SkipTests.SkipFirstTwoElements&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.SkipTests.TakeFirstTwoElements&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.GroupByTests.GroupEntriesByStringLength&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.GroupByTests.GroupEntriesByOrder&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.GroupByTests.GroupEntriesByKey&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.GroupByTests.GroupEntriesByValue&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.GroupByTests.GroupEntriesByBothKeyAndValue&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.GroupByTests.GroupEntries&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::82862780-5FA8-4BF6-8328-F96E50AF502C::net9.0::Linq.Reactive.Tests.GroupByTests&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

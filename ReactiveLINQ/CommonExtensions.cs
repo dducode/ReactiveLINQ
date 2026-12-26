@@ -11,6 +11,7 @@ public static class CommonExtensions {
   /// <typeparam name="T">The type of the elements.</typeparam>
   /// <param name="source">The event source to return.</param>
   /// <returns>The same source instance.</returns>
+  [Pure]
   public static ISource<T> AsSource<T>(this ISource<T> source) {
     return source;
   }
@@ -20,6 +21,7 @@ public static class CommonExtensions {
   /// <param name="source">The source to observe.</param>
   /// <param name="comparer">The equality comparer to use, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>For each distinct value, the view retains the first observed element until the last equal occurrence is removed.</returns>
+  [Pure]
   public static IViewableSource<T> Distinct<T>(this IViewableSource<T> source, IEqualityComparer<T>? comparer = null) where T : notnull {
     return new DistinctSource<T>(source, comparer ?? EqualityComparer<T>.Default);
   }
@@ -29,6 +31,7 @@ public static class CommonExtensions {
   /// <param name="list">The list to observe.</param>
   /// <param name="comparer">The equality comparer to use, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>For each distinct value, the view retains the first observed element until the last equal occurrence is removed.</returns>
+  [Pure]
   public static IViewableSource<T> Distinct<T>(this IViewableList<T> list, IEqualityComparer<T>? comparer = null) where T : notnull {
     return list.AsViewable().Distinct(comparer);
   }
@@ -39,6 +42,7 @@ public static class CommonExtensions {
   /// <param name="other">The second source to observe.</param>
   /// <param name="comparer">The equality comparer to use, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A viewable source that emits matching elements from the first input.</returns>
+  [Pure]
   public static IViewableSource<T> Intersect<T>(this IViewableSource<T> source, IViewableSource<T> other, IEqualityComparer<T>? comparer = null) where T : notnull {
     comparer ??= EqualityComparer<T>.Default;
     return source.Distinct(comparer)
@@ -53,6 +57,7 @@ public static class CommonExtensions {
   /// <param name="other">The second list to observe.</param>
   /// <param name="comparer">The equality comparer to use, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A viewable source that emits matching elements from the first input.</returns>
+  [Pure]
   public static IViewableSource<T> Intersect<T>(this IViewableList<T> list, IViewableList<T> other, IEqualityComparer<T>? comparer = null) where T : notnull {
     return list.AsViewable().Intersect(other.AsViewable(), comparer);
   }
@@ -63,6 +68,7 @@ public static class CommonExtensions {
   /// <param name="other">The second set to observe.</param>
   /// <param name="comparer">The equality comparer to use, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A viewable source that emits matching elements from the first input.</returns>
+  [Pure]
   public static IViewableSource<T> Intersect<T>(this IViewableSet<T> set, IViewableSet<T> other, IEqualityComparer<T>? comparer = null) where T : notnull {
     return set.AsViewable().Intersect(other.AsViewable(), comparer);
   }
@@ -73,6 +79,7 @@ public static class CommonExtensions {
   /// <param name="other">The second source to observe.</param>
   /// <param name="comparer">The equality comparer to use, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view that retains one element per distinct value as long as it occurs in either input.</returns>
+  [Pure]
   public static IViewableSource<T> Union<T>(this IViewableSource<T> source, IViewableSource<T> other, IEqualityComparer<T>? comparer = null) where T : notnull {
     return source.Concat(other).Distinct(comparer);
   }
@@ -83,6 +90,7 @@ public static class CommonExtensions {
   /// <param name="other">The second list to observe.</param>
   /// <param name="comparer">The equality comparer to use, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view that retains one element per distinct value as long as it occurs in either input.</returns>
+  [Pure]
   public static IViewableSource<T> Union<T>(this IViewableList<T> list, IViewableList<T> other, IEqualityComparer<T>? comparer = null) where T : notnull {
     return list.Concat(other).Distinct(comparer);
   }
@@ -92,6 +100,7 @@ public static class CommonExtensions {
   /// <param name="set">The first set to observe.</param>
   /// <param name="other">The second set to observe.</param>
   /// <returns>A viewable source that emits elements from both sets, including duplicates when an element belongs to both.</returns>
+  [Pure]
   public static IViewableSource<T> Union<T>(this IViewableSet<T> set, IViewableSet<T> other) where T : notnull {
     return set.Concat(other);
   }

@@ -5,7 +5,7 @@ using JetBrains.Lifetimes;
 
 namespace Linq.Reactive;
 
-internal sealed class ViewableGroup<TKey, TValue> : IViewableGrouping<TKey, TValue> {
+internal sealed class ViewableGroup<TKey, TValue> : IViewableGrouping<TKey, TValue> where TValue : notnull {
 
   internal int Count => _storage.Count;
   TKey IGrouping<TKey, TValue>.Key => _key;
@@ -41,23 +41,47 @@ internal sealed class ViewableGroup<TKey, TValue> : IViewableGrouping<TKey, TVal
   }
 
   public void View(Lifetime lifetime, Action<Lifetime, TValue> handler) {
-    var lifetimes = new List<LifetimeDefinition>();
+    var lifetimes = new Dictionary<TValue, object>();
 
     Advise(lifetime, groupEvent => {
       switch (groupEvent.Kind) {
-        case AddRemove.Add: {
+        case AddRemove.Add:
           LifetimeDefinition def = Lifetime.Define(lifetime);
-          lifetimes.Add(def);
+          if (!lifetimes.TryAdd(groupEvent.Value, def)) {
+            switch (lifetimes[groupEvent.Value]) {
+              case LifetimeDefinition other:
+                var queue = new Queue<LifetimeDefinition>();
+                queue.Enqueue(other);
+                queue.Enqueue(def);
+                lifetimes[groupEvent.Value] = queue;
+                break;
+              case Queue<LifetimeDefinition> defs:
+                defs.Enqueue(def);
+                break;
+              default:
+                throw new InvalidOperationException();
+            }
+          }
+
           handler(def.Lifetime, groupEvent.Value);
           break;
-        }
-        case AddRemove.Remove: {
-          int i = _storage.IndexOf(groupEvent.Value);
-          LifetimeDefinition def = lifetimes[i];
-          lifetimes.RemoveAt(i);
+        case AddRemove.Remove:
+          switch (lifetimes[groupEvent.Value]) {
+            case LifetimeDefinition definition:
+              def = definition;
+              lifetimes.Remove(groupEvent.Value);
+              break;
+            case Queue<LifetimeDefinition> definitions:
+              def = definitions.Dequeue();
+              if (definitions.Count == 0)
+                lifetimes.Remove(groupEvent.Value);
+              break;
+            default:
+              throw new InvalidOperationException();
+          }
+
           def.Terminate();
           break;
-        }
         default:
           throw new ArgumentOutOfRangeException();
       }

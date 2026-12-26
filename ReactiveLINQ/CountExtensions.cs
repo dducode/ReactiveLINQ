@@ -4,7 +4,6 @@ using JetBrains.Lifetimes;
 
 namespace Linq.Reactive;
 
-/// <summary>Provides observable counts and numeric aggregates.</summary>
 public static class CountExtensions {
 
   /// <summary>Tracks the number of elements in the source.</summary>
@@ -274,6 +273,7 @@ public static class CountExtensions {
   /// <param name="list">The list to observe.</param>
   /// <param name="lifetime">The lifetime of the observation.</param>
   /// <returns>A read-only property containing the running total, initially zero for an empty input.</returns>
+  [Pure]
   public static IReadonlyProperty<float> Sum(this IViewableList<float> list, Lifetime lifetime) {
     var dest = new ViewableProperty<float>(0);
 
@@ -329,6 +329,7 @@ public static class CountExtensions {
   /// <param name="lifetime">The lifetime of the observation.</param>
   /// <returns>A read-only property containing the current maximum.</returns>
   /// <remarks>The property is unset until the first value arrives. Removing the last value sets it to <see langword="null"/>.</remarks>
+  [Pure]
   public static IReadonlyProperty<float?> Max(this IViewableSource<float> source, Lifetime lifetime) {
     var list = new ViewableList<float>();
 
@@ -402,6 +403,7 @@ public static class CountExtensions {
   /// <param name="lifetime">The lifetime of the observation.</param>
   /// <returns>A read-only property containing the current minimum.</returns>
   /// <remarks>The property is unset until the first value arrives. Removing the last value sets it to <see langword="null"/>.</remarks>
+  [Pure]
   public static IReadonlyProperty<float?> Min(this IViewableSource<float> source, Lifetime lifetime) {
     var list = new ViewableList<float>();
 

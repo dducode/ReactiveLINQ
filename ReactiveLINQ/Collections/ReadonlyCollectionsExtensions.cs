@@ -3,7 +3,6 @@ using JetBrains.Lifetimes;
 
 namespace Linq.Reactive.Collections;
 
-/// <summary>Provides methods for observing read-only collections.</summary>
 public static class ReadonlyCollectionsExtensions {
 
   /// <summary>Reports list changes as additions and removals.</summary>

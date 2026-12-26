@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using JetBrains.Collections.Viewable;
 using JetBrains.Lifetimes;
+using Linq.Reactive.Collections;
 
 namespace Linq.Reactive.Tests;
 
@@ -8,54 +9,80 @@ namespace Linq.Reactive.Tests;
 public class JoinSourceTests {
 
   [Fact]
-  public void ChangeSourceListsTest() {
+  public void JoinEntriesTest() {
     using LifetimeDefinition def = Lifetime.Define();
-    var users = new ViewableList<User> { new("1", "Tom"), new("2", "Bob") };
-    var orders = new ViewableList<Order> { new("1", "Samsung"), new("4", "Huawei") };
-    var result = users.AsViewable()
-      .Join(orders.AsViewable(), user => user.Id, order => order.UserId, (user, order) => new { userName = user.Name, orderName = order.Name })
-      .ToViewableList(def.Lifetime);
+    var outerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "A"), new(2, "B") };
+    var innerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "C"), new(2, "D") };
 
-    Assert.Equal([new { userName = "Tom", orderName = "Samsung" }], result);
+    IViewableSource<string> source = from outer in outerEntries.AsViewable()
+      join inner in innerEntries.AsViewable() on outer.Key.Value equals inner.Key.Value
+      select $"{outer.Value.Value}{inner.Value.Value}";
 
-    users.Add(new User("4", "Sam"));
-    Assert.Equal([
-      new { userName = "Tom", orderName = "Samsung" },
-      new { userName = "Sam", orderName = "Huawei" }
-    ], result);
+    IReadonlyViewableList<string> list = source.ToViewableList(def.Lifetime);
+    Assert.Equal(["AC", "BD"], list);
 
-    users.Remove(users.First(user => user.Name == "Bob"));
-    Assert.Equal([
-      new { userName = "Tom", orderName = "Samsung" },
-      new { userName = "Sam", orderName = "Huawei" }
-    ], result);
+    outerEntries.Add(new GroupEntry<int, string>(3, "E"));
+    Assert.Equal(["AC", "BD"], list);
 
-    orders.Add(new Order("1", "Apple"));
-    Assert.Equal([
-      new { userName = "Tom", orderName = "Samsung" },
-      new { userName = "Sam", orderName = "Huawei" },
-      new { userName = "Tom", orderName = "Apple" }
-    ], result);
+    innerEntries.Add(new GroupEntry<int, string>(3, "F"));
+    Assert.Equal(["AC", "BD", "EF"], list);
 
-    orders.Remove(orders.First(order => order.Name == "Samsung"));
-    Assert.Equal([
-      new { userName = "Sam", orderName = "Huawei" },
-      new { userName = "Tom", orderName = "Apple" }
-    ], result);
+    outerEntries.RemoveAt(0);
+    Assert.Equal(["BD", "EF"], list);
   }
 
-}
+  [Fact]
+  public void JoinEntriesByOuterKeyTest() {
+    using LifetimeDefinition def = Lifetime.Define();
+    var outerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "A"), new(2, "B") };
+    var innerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "C"), new(2, "D") };
 
-file class User(string id, string name) {
+    IViewableSource<string> source = from outer in outerEntries.AsViewable()
+      join inner in innerEntries.AsViewable() on outer.Key.AsSource() equals inner.Key.Value
+      select $"{outer.Value.Value}{inner.Value.Value}";
 
-  public string Id { get; } = id;
-  public string Name { get; } = name;
+    IReadonlyViewableList<string> list = source.ToViewableList(def.Lifetime);
+    Assert.Equal(["AC", "BD"], list);
 
-}
+    outerEntries[0].Key.Value = 2;
+    Assert.Equal(["BD", "AD"], list);
+  }
 
-file class Order(string userId, string name) {
+  [Fact]
+  public void JoinEntriesByInnerKeyTest() {
+    using LifetimeDefinition def = Lifetime.Define();
+    var outerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "A"), new(2, "B") };
+    var innerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "C"), new(2, "D") };
 
-  public string UserId { get; } = userId;
-  public string Name { get; } = name;
+    IViewableSource<string> source = from outer in outerEntries.AsViewable()
+      join inner in innerEntries.AsViewable() on outer.Key.Value equals inner.Key.AsSource()
+      select $"{outer.Value.Value}{inner.Value.Value}";
+
+    IReadonlyViewableList<string> list = source.ToViewableList(def.Lifetime);
+    Assert.Equal(["AC", "BD"], list);
+
+    innerEntries[0].Key.Value = 2;
+    Assert.Equal(["BD", "BC"], list);
+  }
+
+  [Fact]
+  public void JoinEntriesByBothInnerAndOuterKeysTest() {
+    using LifetimeDefinition def = Lifetime.Define();
+    var outerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "A"), new(2, "B") };
+    var innerEntries = new ViewableList<GroupEntry<int, string>> { new(1, "C"), new(2, "D") };
+
+    IViewableSource<string> source = from outer in outerEntries.AsViewable()
+      join inner in innerEntries.AsViewable() on outer.Key.AsSource() equals inner.Key.AsSource()
+      select $"{outer.Value.Value}{inner.Value.Value}";
+
+    IReadonlyViewableList<string> list = source.ToViewableList(def.Lifetime);
+    Assert.Equal(["AC", "BD"], list);
+
+    innerEntries[0].Key.Value = 2;
+    Assert.Equal(["BD", "BC"], list);
+
+    outerEntries[0].Key.Value = 2;
+    Assert.Equal(["BD", "BC", "AC", "AD"], list);
+  }
 
 }

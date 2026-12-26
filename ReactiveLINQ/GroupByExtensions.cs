@@ -4,7 +4,6 @@ using JetBrains.Lifetimes;
 
 namespace Linq.Reactive;
 
-/// <summary>Provides methods for grouping viewable elements and indexing the groups by key.</summary>
 public static class GroupByExtensions {
 
   /// <summary>Groups projected values by key.</summary>
@@ -17,6 +16,7 @@ public static class GroupByExtensions {
   /// <param name="comparer">The comparer for grouping keys, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<Lifetime, T, TKey> keySelector,
@@ -45,6 +45,7 @@ public static class GroupByExtensions {
   /// <param name="comparer">The comparer for grouping keys, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<T, TKey> keySelector,
@@ -75,6 +76,7 @@ public static class GroupByExtensions {
   /// <param name="comparer">The comparer for grouping keys, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<Lifetime, T, TKey> keySelector,
@@ -102,6 +104,7 @@ public static class GroupByExtensions {
   /// <param name="comparer">The comparer for grouping keys, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <exception cref="ArgumentNullException">The source or result selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<T, TKey> keySelector,
@@ -125,6 +128,7 @@ public static class GroupByExtensions {
   /// <param name="comparer">The comparer for grouping keys, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <exception cref="ArgumentNullException">The source or key selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, T>> GroupBy<T, TKey>(this IViewableSource<T> source, Func<Lifetime, T, TKey> keySelector, IEqualityComparer<TKey>? comparer = null)
     where T : notnull
     where TKey : notnull {
@@ -139,6 +143,7 @@ public static class GroupByExtensions {
   /// <param name="comparer">The comparer for grouping keys, or <see langword="null"/> to use the default comparer.</param>
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <exception cref="ArgumentNullException">The source is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, T>> GroupBy<T, TKey>(this IViewableSource<T> source, Func<T, TKey> keySelector, IEqualityComparer<TKey>? comparer = null)
     where T : notnull
     where TKey : notnull {
@@ -156,6 +161,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>An element joins a group on its first key and moves when the key changes.</remarks>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<Lifetime, T, ISource<TKey>> keySelector,
@@ -184,6 +190,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>An element joins a group on its first key and moves when the key changes.</remarks>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<T, ISource<TKey>> keySelector,
@@ -214,6 +221,7 @@ public static class GroupByExtensions {
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <remarks>An element joins a group on its first key and moves when the key changes.</remarks>
   /// <exception cref="ArgumentNullException">The source, key selector, or value selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<Lifetime, T, ISource<TKey>> keySelector,
@@ -245,6 +253,7 @@ public static class GroupByExtensions {
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <remarks>An element joins a group on its first key and moves when the key changes.</remarks>
   /// <exception cref="ArgumentNullException">The source, key selector, or value selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<T, ISource<TKey>> keySelector,
@@ -272,6 +281,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>An element joins a group on its first key and moves when the key changes.</remarks>
   /// <exception cref="ArgumentNullException">The source or key selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, T>> GroupBy<T, TKey>(this IViewableSource<T> source, Func<Lifetime, T, ISource<TKey>> keySelector, IEqualityComparer<TKey>? comparer = null)
     where TKey : notnull
     where T : notnull {
@@ -287,6 +297,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>An element joins a group on its first key and moves when the key changes.</remarks>
   /// <exception cref="ArgumentNullException">The source is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, T>> GroupBy<T, TKey>(this IViewableSource<T> source, Func<T, ISource<TKey>> keySelector, IEqualityComparer<TKey>? comparer = null)
     where TKey : notnull
     where T : notnull {
@@ -304,6 +315,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>Each element contributes its latest value after the first emission.</remarks>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<Lifetime, T, TKey> keySelector,
@@ -331,6 +343,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>Each element contributes its latest value after the first emission.</remarks>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<T, TKey> keySelector,
@@ -360,6 +373,7 @@ public static class GroupByExtensions {
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <remarks>Each element contributes its latest value after the first emission.</remarks>
   /// <exception cref="ArgumentNullException">The source, key selector, or value selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<Lifetime, T, TKey> keySelector,
@@ -390,6 +404,7 @@ public static class GroupByExtensions {
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <remarks>Each element contributes its latest value after the first emission.</remarks>
   /// <exception cref="ArgumentNullException">The source, key selector, or value selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<T, TKey> keySelector,
@@ -418,6 +433,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>Each element starts contributing after both its key and value sources emit. A key change moves its latest value to the new group.</remarks>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<Lifetime, T, ISource<TKey>> keySelector,
@@ -446,6 +462,7 @@ public static class GroupByExtensions {
   /// <returns>A view of nonempty groups. Each group ends when its last value leaves.</returns>
   /// <remarks>Each element starts contributing after both its key and value sources emit. A key change moves its latest value to the new group.</remarks>
   /// <exception cref="ArgumentNullException">The source or a selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<IViewableGrouping<TKey, TValue>> GroupBy<T, TKey, TValue>(
     this IViewableSource<T> source,
     Func<T, ISource<TKey>> keySelector,
@@ -476,6 +493,7 @@ public static class GroupByExtensions {
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <remarks>Each element starts contributing after both its key and value sources emit. A key change moves its latest value to the new group.</remarks>
   /// <exception cref="ArgumentNullException">The source, key selector, or value selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<Lifetime, T, ISource<TKey>> keySelector,
@@ -507,6 +525,7 @@ public static class GroupByExtensions {
   /// <returns>A view with one result per group until its last value leaves.</returns>
   /// <remarks>Each element starts contributing after both its key and value sources emit. A key change moves its latest value to the new group.</remarks>
   /// <exception cref="ArgumentNullException">The source, key selector, or value selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> GroupBy<T, TKey, TValue, TResult>(
     this IViewableSource<T> source,
     Func<T, ISource<TKey>> keySelector,

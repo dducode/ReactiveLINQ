@@ -5,13 +5,13 @@ using Linq.Reactive.Collections;
 
 namespace Linq.Reactive;
 
-/// <summary>Provides conversions between viewable sources, collections, and properties.</summary>
 public static class ViewableExtensions {
 
   /// <summary>Exposes the elements of a list as a viewable source.</summary>
   /// <typeparam name="T">The type of the elements.</typeparam>
   /// <param name="source">The list to observe.</param>
   /// <returns>A source that tracks each occurrence separately and omits list indices.</returns>
+  [Pure]
   public static IViewableSource<T> AsViewable<T>(this IViewableList<T> source) where T : notnull {
     return new ListToViewableOperator<T>(source);
   }
@@ -20,6 +20,7 @@ public static class ViewableExtensions {
   /// <typeparam name="T">The type of the elements.</typeparam>
   /// <param name="source">The set to observe.</param>
   /// <returns>A source that tracks each element for as long as it belongs to the set.</returns>
+  [Pure]
   public static IViewableSource<T> AsViewable<T>(this IViewableSet<T> source) where T : notnull {
     return new SetToViewableOperator<T>(source);
   }
@@ -29,6 +30,7 @@ public static class ViewableExtensions {
   /// <param name="property">The property to observe.</param>
   /// <returns>A source that is empty until the property has a value and then tracks one value at a time.</returns>
   /// <remarks>Each change ends the previous value's lifetime and starts a lifetime for the new value.</remarks>
+  [Pure]
   public static IViewableSource<T> AsViewable<T>(this IReadonlyProperty<T> property) {
     return new PropertyToViewableOperator<T>(property);
   }

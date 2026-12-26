@@ -1,9 +1,9 @@
+using System.Diagnostics.Contracts;
 using JetBrains.Collections.Viewable;
 using JetBrains.Lifetimes;
 
 namespace Linq.Reactive;
 
-/// <summary>Provides inner joins between viewable sources using fixed or observable keys.</summary>
 public static class JoinExtensions {
 
   /// <summary>Joins elements of two sources by key equality.</summary>
@@ -20,6 +20,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>The key selectors run once per pair. Removing either element ends the lifetime of the result.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
@@ -57,6 +58,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>The key selectors run once per pair. Removing either element ends the lifetime of the result.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
@@ -90,6 +92,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>Matching starts once both keys are available. Each key emission ends the previous match and creates a new result if the keys compare equal.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
@@ -127,6 +130,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>Matching starts once both keys are available. Each key emission ends the previous match and creates a new result if the keys compare equal.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
@@ -164,6 +168,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>Matching starts once both keys are available. Each key emission ends the previous match and creates a new result if the keys compare equal.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
@@ -201,6 +206,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>Matching starts once both keys are available. Each key emission ends the previous match and creates a new result if the keys compare equal.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
@@ -238,6 +244,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>Matching starts once both keys are available. Each key emission ends the previous match and creates a new result if the keys compare equal.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
@@ -275,6 +282,7 @@ public static class JoinExtensions {
   /// <returns>A view with one result for each pair of current elements whose keys match.</returns>
   /// <remarks>Matching starts once both keys are available. Each key emission ends the previous match and creates a new result if the keys compare equal.</remarks>
   /// <exception cref="ArgumentNullException">Either source or any selector is <see langword="null"/>.</exception>
+  [Pure]
   public static IViewableSource<TResult> Join<TOuter, TInner, TKey, TResult>(
     this IViewableSource<TOuter> outer,
     IViewableSource<TInner> inner,
