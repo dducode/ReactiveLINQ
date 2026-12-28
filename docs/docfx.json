@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "..",
+          "files": [
+            "ReactiveLINQ/ReactiveLINQ.csproj"
+          ]
+        }
+      ],
+      "properties": {
+        "TargetFramework": "net9.0"
+      },
+      "dest": "api"
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "index.md",
+          "toc.yml",
+          "manual/**/*.{md,yml}",
+          "api/**/*.yml"
+        ]
+      },
+      {
+        "src": "reference",
+        "files": [ "Linq.md" ],
+        "dest": "api"
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "templates/hide-extension-methods"
+    ],
+    "globalMetadata": {
+      "_appName": "ReactiveLINQ",
+      "_appTitle": "ReactiveLINQ",
+      "_enableSearch": true,
+      "pdf": false
+    }
+  }
+}

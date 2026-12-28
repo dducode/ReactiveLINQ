@@ -1,5 +1,7 @@
 # ReactiveLINQ
 
+[Manual](https://dducode.github.io/ReactiveLINQ/manual/introduction.html) · [Getting Started](https://dducode.github.io/ReactiveLINQ/manual/getting-started.html) · [API Reference](https://dducode.github.io/ReactiveLINQ/api/Linq.Reactive.html)
+
 ## The core idea
 
 ReactiveLINQ lets you describe a changing collection with a LINQ query. You define the query once, then observe its results as elements appear, change, and disappear. The library uses `JetBrains.Lifetimes` to track how long each result belongs in the view.
@@ -125,6 +127,24 @@ Console.WriteLine(string.Join(", ", rows)); // Backlog / Write tests, Inbox / Fi
 ```
 
 When `Where` removes Inbox from the visible boards, its lifetime ends. That also ends the subscription to its cards and removes its rows. Showing Inbox again starts a fresh observation of its current cards, so both rows appear at the end of the list.
+
+## Documentation
+
+To preview the [documentation site](https://dducode.github.io/ReactiveLINQ/) locally, run these commands
+from the solution directory with the .NET 9 SDK installed.
+
+```sh
+dotnet tool restore
+dotnet restore ReactiveLINQ/ReactiveLINQ.csproj
+dotnet docfx docs/docfx.json --serve
+```
+
+Edit the manual in `docs/manual` and the API comments in `ReactiveLINQ`. DocFX generates `docs/api`
+and `docs/_site` during the build.
+
+The [Docs workflow](https://github.com/dducode/ReactiveLINQ/actions/workflows/docs.yml) publishes
+the site on pushes to `master` or `main` and supports manual runs. For the first deployment, select
+**GitHub Actions** under **Settings → Pages → Build and deployment → Source**.
 
 ---
 
